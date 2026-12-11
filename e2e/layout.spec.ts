@@ -20,6 +20,8 @@ test("the tabs highlight the current section and fit the screen", async ({
     /^(Home|Overview)$/,
   );
   await expect(page).toHaveTitle(/^Overview · Admin · /);
+  // The header's account link: an icon on phones, the admin's name on desktop.
+  await expect(page.getByRole("link", { name: /^My account/ })).toBeVisible();
   await expectNoSideways(page);
 
   for (const [tab, path, heading] of [

@@ -1,14 +1,15 @@
-import { LogOut } from "lucide-react";
+import { LogOut, UserRound } from "lucide-react";
 import { Suspense, useState } from "react";
 import { Navigate, Outlet, useLocation } from "react-router";
 import { AdminLoading } from "@/components/admin-loading";
 import { AdminNav } from "@/components/admin-nav";
 import { PageErrorBoundary } from "@/components/error-boundary";
 import { Link } from "@/components/link";
-import { Button } from "@/components/ui/button";
+import { Button, buttonVariants } from "@/components/ui/button";
 import { Spinner } from "@/components/ui/spinner";
 import { SITE_NAME, SITE_URL } from "@/lib/config";
 import { loginUrl } from "@/lib/router";
+import { cn } from "@/lib/utils";
 import { AdminProvider, signOut, useSession } from "@/lib/session";
 import { LoginPage } from "@/pages/login";
 
@@ -47,6 +48,7 @@ export function AdminShell() {
 
 function Header({ name, email }: { name: string; email: string }) {
   const [pending, setPending] = useState(false);
+  const { pathname } = useLocation();
   return (
     <header className="border-b bg-card">
       <div className="mx-auto flex w-full max-w-6xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
@@ -65,12 +67,19 @@ function Header({ name, email }: { name: string; email: string }) {
           >
             Open the website
           </a>
-          <span
-            className="max-w-48 truncate text-sm text-muted-foreground max-md:hidden"
+          <Link
+            href="/account"
             title={email}
+            aria-current={pathname === "/account" ? "page" : undefined}
+            className={cn(
+              buttonVariants({ variant: "ghost" }),
+              "max-w-56 text-muted-foreground aria-[current=page]:text-foreground",
+            )}
           >
-            {name}
-          </span>
+            <UserRound aria-hidden />
+            <span className="sr-only">My account: </span>
+            <span className="truncate max-md:hidden">{name}</span>
+          </Link>
           <Button
             variant="ghost"
             disabled={pending}

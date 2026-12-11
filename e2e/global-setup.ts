@@ -29,6 +29,7 @@ export default async function globalSetup(config: FullConfig) {
     customer: makeUser("Asha Rao", "cust"),
     owner: makeUser("Kabir Sen", "owner"),
     suspendee: makeUser("Rohan Mehta", "susp"),
+    selfAdmin: makeUser("Meera Iyer", "self"),
   };
 
   for (const [key, user] of Object.entries(users) as [
@@ -42,7 +43,9 @@ export default async function globalSetup(config: FullConfig) {
     }
     // The API reads the role from the database on every request, so the
     // session from signing up works as an admin one straight away.
-    if (key === "admin") e2eUsers(`promote ${user.email}`);
+    if (key === "admin" || key === "selfAdmin") {
+      e2eUsers(`promote ${user.email}`);
+    }
     await ctx.storageState({ path: authStatePath(key) });
     await ctx.dispose();
   }

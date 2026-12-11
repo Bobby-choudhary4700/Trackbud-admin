@@ -4,3 +4,4 @@ node_modules
 pnpm-lock.yaml
 worker/worker-configuration.d.ts
 *.md
+pnpm-workspace.yaml

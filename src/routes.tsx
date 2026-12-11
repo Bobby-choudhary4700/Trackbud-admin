@@ -5,10 +5,7 @@ import { LoginPage } from "@/pages/login";
 import { NotFound } from "@/pages/not-found";
 
 /** Loads a page's code only when it's first opened (one chunk per page). */
-function page<M>(
-  load: () => Promise<M>,
-  pick: (module: M) => ComponentType,
-) {
+function page<M>(load: () => Promise<M>, pick: (module: M) => ComponentType) {
   return async () => ({ Component: pick(await load()) });
 }
 
@@ -24,27 +21,45 @@ export const router = createBrowserRouter([
     children: [
       {
         index: true,
-        lazy: page(() => import("@/pages/overview"), (m) => m.OverviewPage),
+        lazy: page(
+          () => import("@/pages/overview"),
+          (m) => m.OverviewPage,
+        ),
       },
       {
         path: "orders",
-        lazy: page(() => import("@/pages/orders"), (m) => m.OrdersPage),
+        lazy: page(
+          () => import("@/pages/orders"),
+          (m) => m.OrdersPage,
+        ),
       },
       {
         path: "orders/:id",
-        lazy: page(() => import("@/pages/order"), (m) => m.OrderPage),
+        lazy: page(
+          () => import("@/pages/order"),
+          (m) => m.OrderPage,
+        ),
       },
       {
         path: "users",
-        lazy: page(() => import("@/pages/users"), (m) => m.UsersPage),
+        lazy: page(
+          () => import("@/pages/users"),
+          (m) => m.UsersPage,
+        ),
       },
       {
         path: "users/:id",
-        lazy: page(() => import("@/pages/user"), (m) => m.UserPage),
+        lazy: page(
+          () => import("@/pages/user"),
+          (m) => m.UserPage,
+        ),
       },
       {
         path: "templates",
-        lazy: page(() => import("@/pages/templates"), (m) => m.TemplatesPage),
+        lazy: page(
+          () => import("@/pages/templates"),
+          (m) => m.TemplatesPage,
+        ),
       },
       {
         path: "templates/new",
@@ -55,7 +70,10 @@ export const router = createBrowserRouter([
       },
       {
         path: "templates/:id",
-        lazy: page(() => import("@/pages/template"), (m) => m.TemplatePage),
+        lazy: page(
+          () => import("@/pages/template"),
+          (m) => m.TemplatePage,
+        ),
       },
       {
         path: "invitations",
@@ -73,7 +91,17 @@ export const router = createBrowserRouter([
       },
       {
         path: "activity",
-        lazy: page(() => import("@/pages/activity"), (m) => m.ActivityPage),
+        lazy: page(
+          () => import("@/pages/activity"),
+          (m) => m.ActivityPage,
+        ),
+      },
+      {
+        path: "account",
+        lazy: page(
+          () => import("@/pages/account"),
+          (m) => m.AccountPage,
+        ),
       },
       { path: "*", Component: NotFound },
     ],

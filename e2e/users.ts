@@ -14,9 +14,12 @@ export interface TestUser {
 /**
  * `admin` has the ADMIN role; `customer` is a plain account (it must not get
  * in); `owner` owns the invitation the links tests take offline;
- * `suspendee` is the customer the account tests suspend and reactivate.
+ * `suspendee` is the customer the account tests suspend and reactivate;
+ * `selfAdmin` is a second admin whose own password and email the My account
+ * tests change (so the other tests' sign-ins keep working).
  */
-export type TestUserKey = "admin" | "customer" | "owner" | "suspendee";
+export type TestUserKey =
+  "admin" | "customer" | "owner" | "suspendee" | "selfAdmin";
 
 export const BACKEND_DIR = path.resolve(
   import.meta.dirname,
