@@ -1,0 +1,22 @@
+{
+  // The admin app on Cloudflare Workers: the static Vite build plus a small
+  // Worker that proxies /api/* to the API. See README.md → "Deploying".
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "trackbud-admin",
+  "main": "worker/index.ts",
+  "compatibility_date": "2026-12-01",
+  "observability": { "enabled": true },
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    // Client-side routes (/users/abc…) get index.html.
+    "not_found_handling": "single-page-application",
+    // Only API calls run the Worker; everything else is a static file.
+    "run_worker_first": ["/api/*"],
+  },
+  "vars": {
+    // The NestJS API's public origin, e.g. https://wedding-card-api.onrender.com.
+    // Set it here or in the Cloudflare dashboard (Settings → Variables).
+    "API_URL": "",
+  },
+}

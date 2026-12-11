@@ -1,0 +1,2 @@
+# For `pnpm preview` (wrangler dev): the Worker's variables. Copy to .dev.vars.
+API_URL=http://localhost:4000
