@@ -1,4 +1,4 @@
-# Trackbud admin
+# WedingCard admin
 
 The back office of the wedding-invitation site: revenue, orders and refunds,
 customers, designs, invitation links and the activity log. It's a static
@@ -11,7 +11,7 @@ It's one of three repos:
 |---|---|
 | [Wedding-Card](https://github.com/Bobby-choudhary4700/Wedding-Card) | The public website (Next.js) |
 | [Wedding-card-backend](https://github.com/Bobby-choudhary4700/Wedding-card-backend) | The API (NestJS + PostgreSQL) |
-| **Trackbud-admin** (this repo) | The admin app |
+| **WedingCard-admin** (this repo; local folder `Trackbud-admin`) | The admin app |
 
 ## How it works
 

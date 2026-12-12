@@ -1,6 +1,6 @@
 # CLAUDE.md
 
-> **This repo: Trackbud-admin — the admin app (Vite + React SPA on Cloudflare Workers).** Its siblings are `../Wedding-Card` (the website) and `../Wedding-card-backend` (the API).
+> **This repo: Trackbud-admin (on GitHub: `WedingCard-admin`) — the admin app (Vite + React SPA on Cloudflare Workers).** Its siblings are `../Wedding-Card` (the website) and `../Wedding-card-backend` (the API).
 
 Guidance for Claude Code in this repo. **Starting a new chat? Read [HANDOFF.md](HANDOFF.md) first**, then [PLAN.md](PLAN.md). Both are copied, identical, in all three repos: change all three copies together. The website's and the API's CLAUDE.md hold the product's full rules (security, payments, designs); this file covers what's specific to the admin app.
 
