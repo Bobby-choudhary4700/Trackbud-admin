@@ -2,7 +2,8 @@
   // The admin app on Cloudflare Workers: the static Vite build plus a small
   // Worker that proxies /api/* to the API. See README.md → "Deploying".
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "trackbud-admin",
+  // The Worker's name: its default address is https://wedingcard-admin.<account>.workers.dev.
+  "name": "wedingcard-admin",
   "main": "worker/index.ts",
   "compatibility_date": "2026-12-01",
   "observability": { "enabled": true },
